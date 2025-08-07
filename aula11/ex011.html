@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NACIONALIDADE</title>
+  </head>
+  <body>
+    <h1>Identificação da Nacionalidade</h1>
+    Informe o pais que nasceu <input type="text" name="txtnac" id="txtnac" />
+    <input type="button" value="Verificar" onclick="nacionalidade()" />
+    <div id="res"></div>
+
+    <script>
+      function nacionalidade() {
+        var nac = window.document.getElementById("txtnac");
+        var res = window.document.querySelector("div#res");
+        var pais = nac.value.trim().toLowerCase();
+        if (pais === "brasil") {
+          res.innerHTML = `Você é brasileiro!`;
+        } else {
+          res.innerHTML = `Você com certeza é estrangeiro.`;
+        }
+      }
+      // Ativando o botão quando o enter é pressionado
+      window.document
+        .getElementById("txtnac")
+        .addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            nacionalidade();
+          }
+        });
+    </script>
+  </body>
+</html>
